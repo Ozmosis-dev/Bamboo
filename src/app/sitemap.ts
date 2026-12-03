@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 import { MENU_HIDDEN, SITE_HIDDEN } from "@/lib/flags";
 import { getCurrentLocation, siteUrl } from "@/lib/location";
 
+/* Domain comes from the locations table; revalidate like the site pages so a
+ * domain change doesn't require a redeploy. */
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const location = await getCurrentLocation();
   const base = siteUrl(location);

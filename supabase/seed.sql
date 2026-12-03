@@ -22,7 +22,7 @@ insert into locations (slug, name, domain, address_line1, city, state, zip, phon
 (
   'chattanooga',
   'Bamboo on Market',
-  'bambooonmain.com',
+  'www.bambooonmarket.com',
   '423 Market St',
   'Chattanooga', 'TN', '37402',
   '(423) 205-2060',
@@ -31,7 +31,8 @@ insert into locations (slug, name, domain, address_line1, city, state, zip, phon
     {"days": "Fri–Sat", "open": "17:00", "close": "22:30"},
     {"days": "Sun", "open": "closed", "close": "closed"}
   ]'::jsonb,
-  '{"instagram": "https://instagram.com/bambooonmain", "facebook": "https://facebook.com/bambooonmain"}'::jsonb,
+  -- Social handles TBD for Chattanooga; add via admin CMS once accounts exist.
+  '{}'::jsonb,
   'https://maps.google.com/?q=423+Market+St+Chattanooga+TN+37402'
 );
 
