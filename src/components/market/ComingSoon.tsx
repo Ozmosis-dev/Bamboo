@@ -11,6 +11,7 @@ import type { SiteContent } from "@/lib/content";
 import type { GalleryImage } from "@/lib/images";
 import { MENU_HIDDEN } from "@/lib/flags";
 import FloorPlanViewer from "./floorplan/FloorPlanViewer";
+import { MarketApply } from "./MarketApply";
 import { MarketMap } from "./MarketMap";
 import { MarketMarquee } from "./MarketMarquee";
 
@@ -104,6 +105,28 @@ export function ComingSoon({
               clearProps: "all",
               scrollTrigger: {
                 trigger: "[data-cs-map]",
+                start: "top 78%",
+                once: true,
+              },
+            }
+          );
+        }
+
+        // Application form rises in like the map below it.
+        const applyEls = gsap.utils.toArray<HTMLElement>("[data-cs-a]", wrap);
+        if (applyEls.length) {
+          gsap.fromTo(
+            applyEls,
+            { y: 44, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.9,
+              stagger: 0.14,
+              ease: "power3.out",
+              clearProps: "all",
+              scrollTrigger: {
+                trigger: "[data-cs-apply]",
                 start: "top 78%",
                 once: true,
               },
@@ -313,6 +336,37 @@ export function ComingSoon({
         </div>
 
       </section>
+
+      {/* ------------------------------------------ hiring / applications */}
+      {content.hiring_banner.trim() !== "" && (
+        <section
+          id="apply"
+          data-cs-apply
+          aria-label="Job applications"
+          className="relative scroll-mt-28 px-5 pb-6 pt-10 sm:px-8"
+        >
+          <div className="mx-auto max-w-2xl">
+            <div data-cs-a className="flex flex-col items-center text-center">
+              <span
+                aria-hidden
+                className="h-10 w-px bg-gradient-to-b from-transparent to-verm"
+              />
+              <p className="m-eyebrow mt-4">
+                Now hiring <span className="m-kanji font-normal">· 求人</span>
+              </p>
+              <h2 className="m-serif mt-5 text-balance text-3xl sm:text-4xl">
+                {content.hiring_heading}
+              </h2>
+              <p className="mt-4 max-w-xl text-balance text-sm leading-relaxed text-tatami sm:text-base">
+                {content.hiring_subheading}
+              </p>
+            </div>
+            <div data-cs-a className="mt-10">
+              <MarketApply />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ---------------------------------------------- 3D room lightbox */}
       {open && (

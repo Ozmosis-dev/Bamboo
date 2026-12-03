@@ -18,7 +18,13 @@ const nav = [
   /* coming-soon mode: only the menu stays browsable */
   .filter((item) => !(SITE_HIDDEN && item.href !== "/menu"));
 
-export function MarketHeader({ location }: { location: Location }) {
+export function MarketHeader({
+  location,
+  hiringBanner = "",
+}: {
+  location: Location;
+  hiringBanner?: string;
+}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -105,6 +111,21 @@ export function MarketHeader({ location }: { location: Location }) {
           </button>
         </div>
       </div>
+
+      {/* Now-hiring ribbon: part of the sticky stack, so it travels with the
+          header. The whole bar is the link to the application form. */}
+      {hiringBanner.trim() !== "" && (
+        <Link
+          href="/#apply"
+          className="m-caps group relative z-50 flex items-center justify-center gap-3 bg-verm px-5 py-2 text-center text-[11px] tracking-[0.18em] text-washi transition-colors hover:bg-price"
+        >
+          {hiringBanner}
+          <span
+            aria-hidden
+            className="h-px w-5 bg-washi/70 transition-all duration-300 group-hover:w-8"
+          />
+        </Link>
+      )}
 
       {/* Mobile overlay */}
       <div

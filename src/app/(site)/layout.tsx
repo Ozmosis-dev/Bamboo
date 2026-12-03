@@ -9,6 +9,7 @@ import {
   getCurrentLocation,
   getSisterLocation,
 } from "@/lib/location";
+import { getSiteContent } from "@/lib/content";
 import { restaurantJsonLd } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -19,9 +20,10 @@ export default async function SiteLayout({
   children: React.ReactNode;
 }) {
   const market = currentLocationSlug() === "chattanooga";
-  const [location, sister] = await Promise.all([
+  const [location, sister, content] = await Promise.all([
     getCurrentLocation(),
     getSisterLocation(),
+    getSiteContent(currentLocationSlug()),
   ]);
 
   return (
@@ -29,7 +31,7 @@ export default async function SiteLayout({
       <JsonLd data={restaurantJsonLd(location)} />
       <AnnouncementBanner location={location} />
       {market ? (
-        <MarketHeader location={location} />
+        <MarketHeader location={location} hiringBanner={content.hiring_banner} />
       ) : (
         <Header location={location} />
       )}

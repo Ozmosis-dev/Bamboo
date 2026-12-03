@@ -9,6 +9,9 @@ export type SiteContent = {
   coming_subheading: string;
   coming_open_date: string;
   coming_map_heading: string;
+  hiring_banner: string;
+  hiring_heading: string;
+  hiring_subheading: string;
   hero_heading: string;
   hero_subheading: string;
   intro: string;
@@ -45,6 +48,22 @@ export const CONTENT_FIELDS: {
     key: "coming_map_heading",
     label: "Coming-soon map heading",
     hint: "Above the neighborhood map on the pre-opening panel.",
+  },
+  {
+    key: "hiring_banner",
+    label: "Hiring banner",
+    hint: "The red bar under the site header. Clear it to hide the banner.",
+  },
+  {
+    key: "hiring_heading",
+    label: "Hiring section headline",
+    hint: "Above the job application form on the coming-soon page.",
+  },
+  {
+    key: "hiring_subheading",
+    label: "Hiring section note",
+    hint: "The invitation under the hiring headline.",
+    multiline: true,
   },
   { key: "hero_heading", label: "Homepage headline", hint: "The big line visitors see first." },
   {
@@ -98,6 +117,10 @@ export function defaultContent(slug: LocationSlug): SiteContent {
       "We're building Chattanooga a relaxed new home for Asian fusion: steaming noodle bowls, sushi cut to order, cocktails, and the long bamboo counter. The room is under construction. Step inside the 3D render while we finish it.",
     coming_open_date: "February 2027",
     coming_map_heading: "Find us on Market Street.",
+    hiring_banner: "Now hiring — join the opening team",
+    hiring_heading: "Open the doors with us.",
+    hiring_subheading:
+      "We're building the opening team — sushi chefs, line cooks, bartenders, servers, and hosts. Leave your details and a résumé, and we'll be in touch as hiring begins.",
     hero_heading: copy.hero.heading,
     hero_subheading: copy.hero.subheading,
     intro: copy.intro,

@@ -9,6 +9,7 @@ const nav = [
   { href: "/admin/locations", label: "Hours & Info" },
   { href: "/admin/content", label: "Page Content" },
   { href: "/admin/photos", label: "Photos" },
+  { href: "/admin/applications", label: "Applications" },
 ] as const;
 
 export function AdminNav() {
